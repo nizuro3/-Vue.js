@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Список дел</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app">
+    <h1>Список дел</h1>
+
+    <input v-model="newTodo" type="text" placeholder="Введите задачу" />
+    <button @click="addTodo">Добавить</button>
+
+    <ul>
+      <li v-for="(todo, index) in todos" :key="index">
+        <input type="checkbox" v-model="todo.done" />
+        <span :style="todo.done ? 'text-decoration: line-through' : ''">
+          {{ todo.text }}
+        </span>
+        <button @click="removeTodo(index)">Удалить</button>
+      </li>
+    </ul>
+
+    <p v-if="todos.length === 0">Задач нет</p>
+  </div>
+
+  <script>
+    const { createApp } = Vue
+
+    createApp({
+      data() {
+        return {
+          newTodo: '',
+          todos: []
+        }
+      },
+      methods: {
+        addTodo() {
+          if (this.newTodo.trim() === '') return
+          this.todos.push({ text: this.newTodo, done: false })
+          this.newTodo = ''
+        },
+        removeTodo(index) {
+          this.todos.splice(index, 1)
+        }
+      }
+    }).mount('#app')
+  </script>
+
+</body>
+</html>
